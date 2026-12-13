@@ -14,7 +14,7 @@ def main():
     print(f"Control panel will open at {URL}\n")
 
     server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", str(PORT)],
+        [sys.executable, "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", str(PORT), "--reload"],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )

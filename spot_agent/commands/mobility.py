@@ -3,7 +3,7 @@ import logging
 import time
 
 from spot_agent.config import is_mock
-from spot_agent.connection import get_robot, get_command_client, lease_scope
+from spot_agent.connection import get_robot, get_command_client, lease_scope, update_mock_state
 
 logger = logging.getLogger(__name__)
 
@@ -12,6 +12,7 @@ def stand() -> dict:
     """Command the robot to stand up."""
     if is_mock():
         logger.info("[MOCK] Stand")
+        update_mock_state(motor_state="standing")
         return {"status": "standing", "mock": True, "timestamp": time.time()}
 
     from bosdyn.client.robot_command import RobotCommandBuilder, blocking_stand
@@ -27,6 +28,7 @@ def sit() -> dict:
     """Command the robot to sit down safely."""
     if is_mock():
         logger.info("[MOCK] Sit")
+        update_mock_state(motor_state="sitting")
         return {"status": "sitting", "mock": True, "timestamp": time.time()}
 
     from bosdyn.client.robot_command import RobotCommandBuilder

@@ -17,6 +17,17 @@ logger = logging.getLogger(__name__)
 _robot = None
 _lease_client = None
 
+_mock_state = {
+    "power_state": "on",
+    "motor_state": "off",
+    "estop_status": "not_estopped",
+}
+
+
+def update_mock_state(**kwargs):
+    """Update mock robot state (called by command modules in mock mode)."""
+    _mock_state.update(kwargs)
+
 
 def _get_robot():
     """Lazy-initialize the robot SDK client."""
@@ -70,9 +81,9 @@ def get_robot_state() -> dict:
             "mock": True,
             "timestamp": time.time(),
             "battery_percentage": 85.0,
-            "estop_status": "not_estopped",
-            "power_state": "on",
-            "motor_state": "off",
+            "estop_status": _mock_state["estop_status"],
+            "power_state": _mock_state["power_state"],
+            "motor_state": _mock_state["motor_state"],
             "position": {"x": 0.0, "y": 0.0, "z": 0.0},
             "orientation": {"roll": 0.0, "pitch": 0.0, "yaw": 0.0},
         }
