@@ -28,14 +28,17 @@ app.include_router(agent.router)
 
 @app.get("/health")
 def health():
-    from spot_agent.config import is_mock, LLM_PROVIDER, OLLAMA_BASE_URL
-    model = "gpt-oss:latest"
+    from spot_agent.config import (
+        is_mock, LLM_PROVIDER,
+        OLLAMA_MODEL, OPENAI_MODEL, ANTHROPIC_MODEL,
+    )
+    model_map = {"ollama": OLLAMA_MODEL, "openai": OPENAI_MODEL, "anthropic": ANTHROPIC_MODEL}
     return {
         "status": "ok",
         "version": "0.1.0",
         "mock_mode": is_mock(),
         "llm_provider": LLM_PROVIDER,
-        "llm_model": model,
+        "llm_model": model_map.get(LLM_PROVIDER, "unknown"),
     }
 
 

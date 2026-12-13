@@ -10,7 +10,19 @@ SPOT_USERNAME: str = os.getenv("SPOT_USERNAME", "admin")
 SPOT_PASSWORD: str = os.getenv("SPOT_PASSWORD", "")
 
 LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama")
+
+# Ollama (default, local)
 OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL", "gpt-oss:latest")
+
+# OpenAI-compatible (also works for Stanford/SLAC API gateways)
+OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+OPENAI_BASE_URL: str | None = os.getenv("OPENAI_BASE_URL")
+OPENAI_MODEL: str = os.getenv("OPENAI_MODEL", "gpt-4o")
+
+# Anthropic Claude
+ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "")
+ANTHROPIC_MODEL: str = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6-20250514")
 
 DATA_DIR = Path(__file__).parents[1] / "data"
 IMAGES_DIR = DATA_DIR / "images"
